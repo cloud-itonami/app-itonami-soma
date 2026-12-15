@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-soma-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSoma",
+  "ontologySha256": "1290ae98398ef6ead2dc7eb2e87f06cffb1797de571b09916c0ed5fd2833f853",
+  "ontologyMetadataSha256": "2929acef6c68744218614103c58df034eaa4ea6c52f9d3a232b2c74dabc6b05d",
+  "sdkTreeSha256": "443200fa7221bd801882db88d1dbece5c4bf754f4ace659d73fe5b0e0fa847eb",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4152bee69d2c5fe6a8554ccd7b2d079617ef4f72adfb173aa1cb01d3624ef9ab"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1e1d1db117ae7f5e7a1eba1555db48ad9b084188e0ba7e99f9fbaf182a61c17f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ffda4c31191a0dc7f3854a3387c472c50798e85bee696bcb7da4050b564e96c9"
+    },
+    {
+      "path": "sdk/ontology/actions/buckExtractedLog.ts",
+      "sha256": "1e6ca30766b45c808fd342ded2db7314bf71387ae8a897609db74fb04fb86a36"
+    },
+    {
+      "path": "sdk/ontology/actions/emitDatomAttestation.ts",
+      "sha256": "56a38f043e3e8c685827f008cccd8877802279e1c3237a53e447c55128967127"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateDirectionalFelling.ts",
+      "sha256": "b0366e0c3ebc50a52d49854dc1d416d63b26fb5470348a5c98ef060984697d21"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionHarvesterState.ts",
+      "sha256": "0dedfbc8e5043b3a74cc82b2eb49baf74f0fca0da239949af8c1ab3f45f30a5a"
+    },
+    {
+      "path": "sdk/ontology/actions/validateExtractionRoute.ts",
+      "sha256": "eb9a49327f1245e9ae4380d85d6522aee803d5bd34d5efa78ac279ece680d6da"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "25d2fadc3a6e3efa028d788777504e3698fdbdbffd2b5c806746b37b65a6515c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9204a86f0bfd9d585f37af93969bbb9bfba67284bfae87f5e2133a0a80cda956"
+    },
+    {
+      "path": "sdk/ontology/objects/DatomRecord.ts",
+      "sha256": "65b7e4fa6ba111046d74128ab750be8b41c68e30204eb3cfd6407608aed080d0"
+    },
+    {
+      "path": "sdk/ontology/objects/ExtractionRoute.ts",
+      "sha256": "3fb60cf6e585716c883518e7b244fa74001fb47386ecd655d6735ee0b72facd2"
+    },
+    {
+      "path": "sdk/ontology/objects/FellingPlan.ts",
+      "sha256": "ec79d077e6d988f5120a28c597b20ae5de05aeba1272cd50364fcf5669ff5d85"
+    },
+    {
+      "path": "sdk/ontology/objects/ForestryStand.ts",
+      "sha256": "bf7684f817c34cacfae4a6e966fa7d823a4268fae2cafe9dcbdda9c51d46f794"
+    },
+    {
+      "path": "sdk/ontology/objects/HarvesterCell.ts",
+      "sha256": "d2762a758e664db5de0791f7c58d31abe2bbeb37aab11a302b17f37b4b5206e5"
+    },
+    {
+      "path": "sdk/ontology/objects/TimberLog.ts",
+      "sha256": "ef1c324d874d73a4b4ad1772df0d0549e4acba9b329def63ad883efb5d4ab356"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
