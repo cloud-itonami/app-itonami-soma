@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-soma
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.somaforestrylogging.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-soma")
+  (:iri-base "https://itonami.cloud/ns/soma-forestry-logging#")
+
+  (class :soma-forestry-logging/ForestryStand
+    (:extends [:kotoba/Resource])
+    (:implements [:soma-forestry-logging/DomainGovernedArtifact])
+    (:primary-key :soma-forestry-logging/standId)
+    (:required [:soma-forestry-logging/standId :soma-forestry-logging/regionCode :soma-forestry-logging/totalTrees :soma-forestry-logging/protectedTreeCount :soma-forestry-logging/soilCompactionRisk :soma-forestry-logging/lastSurveyTimestamp :soma-forestry-logging/planId :soma-forestry-logging/routeId])
+    (:invariant "protectedTreeCount > 0 OR unsafeFallLine == true → felling refused")
+    (:meaning "Enforces that no tree is felled if it is protected/old-growth or if the fall line is unsafe."))
+
+  (class :soma-forestry-logging/FellingPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:soma-forestry-logging/DomainGovernedArtifact])
+    (:primary-key :soma-forestry-logging/planId)
+    (:required [:soma-forestry-logging/planId :soma-forestry-logging/targetStandId :soma-forestry-logging/fallLineAngle :soma-forestry-logging/unsafeFallLine :soma-forestry-logging/regenerationCommitment :soma-forestry-logging/createdTimestamp :soma-forestry-logging/cellId])
+    (:invariant "regenerationCommitment == true for every active FellingPlan")
+    (:meaning "Ensures all felling operations commit to regenerative aftercare per selective logging policy."))
+
+  (class :soma-forestry-logging/TimberLog
+    (:extends [:kotoba/Resource])
+    (:implements [:soma-forestry-logging/DomainGovernedArtifact])
+    (:primary-key :soma-forestry-logging/logId)
+    (:required [:soma-forestry-logging/logId :soma-forestry-logging/sourceTreeId :soma-forestry-logging/logLengthMeters :soma-forestry-logging/logVolumeCubicMeters :soma-forestry-logging/extractionComplete :soma-forestry-logging/ruttingIncident :soma-forestry-logging/standId :soma-forestry-logging/datomId])
+    (:invariant "routeLengthMeters * logVolumeCubicMeters <= soilLoadCapacity")
+    (:meaning "Prevents extraction routes from exceeding soil load capacity to avoid rutting."))
+
+  (class :soma-forestry-logging/HarvesterCell
+    (:extends [:kotoba/Resource])
+    (:implements [:soma-forestry-logging/DomainGovernedArtifact])
+    (:primary-key :soma-forestry-logging/cellId)
+    (:required [:soma-forestry-logging/cellId :soma-forestry-logging/cellState :soma-forestry-logging/operatorSafetyClearance :soma-forestry-logging/activeFellingCount :soma-forestry-logging/lastCalibrationTimestamp])
+    (:invariant "txId monotonically increasing AND validTimestamp non-null for all DatomRecords")
+    (:meaning "Maintains an append-only EAVT datom log for kotoba attestation and authority verification."))
+
+  (class :soma-forestry-logging/ExtractionRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:soma-forestry-logging/DomainGovernedArtifact])
+    (:primary-key :soma-forestry-logging/routeId)
+    (:required [:soma-forestry-logging/routeId :soma-forestry-logging/routeLengthMeters :soma-forestry-logging/soilLoadCapacity :soma-forestry-logging/routeActive :soma-forestry-logging/lastInspectionTimestamp])
+    (:invariant "cellState ∈ {idle, felling, bucking, extracting, faulted} with valid transitions only")
+    (:meaning "Governs harvester cell lifecycle transitions per soma/cells/social_post/state_machine.kotoba."))
+
+  (class :soma-forestry-logging/DatomRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:soma-forestry-logging/DomainGovernedArtifact])
+    (:primary-key :soma-forestry-logging/datomId)
+    (:required [:soma-forestry-logging/datomId :soma-forestry-logging/attribute :soma-forestry-logging/value :soma-forestry-logging/txId :soma-forestry-logging/validTimestamp :soma-forestry-logging/attested])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An EAVT datom log entry emitted by soma methods for kotoba attestation and audit."))
+
+  (relation :soma-forestry-logging/standContainsTree
+    (:from :soma-forestry-logging/ForestryStand)
+    (:to :soma-forestry-logging/TimberLog)
+    (:foreign-key :soma-forestry-logging/standId))
+
+  (relation :soma-forestry-logging/planTargetsStand
+    (:from :soma-forestry-logging/FellingPlan)
+    (:to :soma-forestry-logging/ForestryStand)
+    (:foreign-key :soma-forestry-logging/planId))
+
+  (relation :soma-forestry-logging/cellExecutesPlan
+    (:from :soma-forestry-logging/HarvesterCell)
+    (:to :soma-forestry-logging/FellingPlan)
+    (:foreign-key :soma-forestry-logging/cellId))
+
+  (relation :soma-forestry-logging/routeServesStand
+    (:from :soma-forestry-logging/ExtractionRoute)
+    (:to :soma-forestry-logging/ForestryStand)
+    (:foreign-key :soma-forestry-logging/routeId))
+
+  (relation :soma-forestry-logging/datomAttestsLog
+    (:from :soma-forestry-logging/DatomRecord)
+    (:to :soma-forestry-logging/TimberLog)
+    (:foreign-key :soma-forestry-logging/datomId))
+
+  (action :soma-forestry-logging/initiate-directional-felling
+    (:target :soma-forestry-logging/FellingPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new directional felling plan for a target stand, enforcing safety and regeneration constraints."))
+
+  (action :soma-forestry-logging/buck-extracted-log
+    (:target :soma-forestry-logging/TimberLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Bucks a felled tree stem into value-maximizing logs and records volume metrics."))
+
+  (action :soma-forestry-logging/transition-harvester-state
+    (:target :soma-forestry-logging/HarvesterCell)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the harvester cell state machine through its operational lifecycle."))
+
+  (action :soma-forestry-logging/validate-extraction-route
+    (:target :soma-forestry-logging/ExtractionRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks an extraction route against soil load capacity to prevent rutting."))
+
+  (action :soma-forestry-logging/emit-datom-attestation
+    (:target :soma-forestry-logging/DatomRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emits an EAVT datom record for kotoba attestation and audit trail."))
+
+)
