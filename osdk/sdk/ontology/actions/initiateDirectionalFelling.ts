@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiateDirectionalFelling {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cellId: {
-      displayName: 'CellId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -21,12 +21,6 @@ export namespace initiateDirectionalFelling {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    createdTimestamp: {
-      displayName: 'CreatedTimestamp';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -53,28 +47,46 @@ export namespace initiateDirectionalFelling {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     planId: {
       displayName: 'PlanId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    regenerationCommitment: {
-      displayName: 'RegenerationCommitment';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    targetStandId: {
-      displayName: 'TargetStandId';
+    planStatus: {
+      displayName: 'PlanStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    unsafeFallLine: {
-      displayName: 'UnsafeFallLine';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    safetyCorridorRadiusMeters: {
+      displayName: 'SafetyCorridorRadiusMeters';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    standId: {
+      displayName: 'StandId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    unsafeFallLineDetected: {
+      displayName: 'UnsafeFallLineDetected';
+      multiplicity: false;
+      nullable: true;
       type: 'boolean';
     };
     updatedAt: {
@@ -92,14 +104,12 @@ export namespace initiateDirectionalFelling {
   };
 
   /**
-   * Creates a new directional felling plan for a target stand, enforcing safety and regeneration constraints.
+   * Creates a new directional felling plan for a marked tree, validating fall line safety and old-growth protection constraints.
    */
   export interface Params {
-    readonly cellId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly createdTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +119,19 @@ export namespace initiateDirectionalFelling {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly planId: ActionParam.PrimitiveType<'string'>;
 
-    readonly regenerationCommitment?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly planStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetStandId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly unsafeFallLine: ActionParam.PrimitiveType<'boolean'>;
+    readonly safetyCorridorRadiusMeters: ActionParam.PrimitiveType<'integer'>;
+
+    readonly standId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly unsafeFallLineDetected?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace initiateDirectionalFelling {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new directional felling plan for a target stand, enforcing safety and regeneration constraints.
+     * Creates a new directional felling plan for a marked tree, validating fall line safety and old-growth protection constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateDirectionalFelling.Params,
@@ -140,30 +156,32 @@ export namespace initiateDirectionalFelling {
 }
 
 /**
- * Creates a new directional felling plan for a target stand, enforcing safety and regeneration constraints.
+ * Creates a new directional felling plan for a marked tree, validating fall line safety and old-growth protection constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [cellId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [createdTimestamp]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"double">} fallLineAngle
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} planId
- * @param {ActionParam.PrimitiveType<"boolean">} [regenerationCommitment]
- * @param {ActionParam.PrimitiveType<"string">} targetStandId
- * @param {ActionParam.PrimitiveType<"boolean">} unsafeFallLine
+ * @param {ActionParam.PrimitiveType<"string">} planStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} safetyCorridorRadiusMeters
+ * @param {ActionParam.PrimitiveType<"string">} [standId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [unsafeFallLineDetected]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initiateDirectionalFelling extends ActionDefinition<initiateDirectionalFelling.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateDirectionalFelling';
-    description: 'Creates a new directional felling plan for a target stand, enforcing safety and regeneration constraints.';
+    description: 'Creates a new directional felling plan for a marked tree, validating fall line safety and old-growth protection constraints.';
     displayName: 'Initiate Directional Felling';
     modifiedEntities: {
       FellingPlan: {

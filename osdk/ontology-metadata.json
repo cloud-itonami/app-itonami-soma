@@ -2,7 +2,7 @@
   "actionTypes": {
     "buck-extracted-log": {
       "apiName": "buck-extracted-log",
-      "description": "Bucks a felled tree stem into value-maximizing logs and records volume metrics.",
+      "description": "Records bucking completion for a timber log, computing final dimensions and marking extraction readiness.",
       "displayName": "Buck Extracted Log",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "buckTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "BuckTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,13 +38,13 @@
           "required": true,
           "typeClasses": []
         },
-        "datomId": {
+        "diameterCm": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "DatomId",
-          "required": false,
+          "displayName": "DiameterCm",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -65,12 +83,12 @@
             }
           }
         },
-        "extractionComplete": {
+        "extractionReady": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "ExtractionComplete",
+          "displayName": "ExtractionReady",
           "required": false,
           "typeClasses": []
         },
@@ -109,6 +127,15 @@
             }
           }
         },
+        "lengthMeters": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LengthMeters",
+          "required": true,
+          "typeClasses": []
+        },
         "logId": {
           "dataType": {
             "type": "string"
@@ -118,49 +145,40 @@
           "required": true,
           "typeClasses": []
         },
-        "logLengthMeters": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "LogLengthMeters",
-          "required": true,
-          "typeClasses": []
-        },
-        "logVolumeCubicMeters": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "LogVolumeCubicMeters",
-          "required": true,
-          "typeClasses": []
-        },
-        "ruttingIncident": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "RuttingIncident",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceTreeId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceTreeId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "standId": {
+        "planId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StandId",
+          "displayName": "PlanId",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "species": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Species",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -187,7 +205,7 @@
     },
     "emit-datom-attestation": {
       "apiName": "emit-datom-attestation",
-      "description": "Emits an EAVT datom record for kotoba attestation and audit trail.",
+      "description": "Emits an immutable datom attestation to the Kotoba EA ledger binding a completed action to the audit trail.",
       "displayName": "Emit Datom Attestation",
       "operations": [
         {
@@ -196,22 +214,22 @@
         }
       ],
       "parameters": {
-        "attested": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Attested",
-          "required": false,
-          "typeClasses": []
-        },
-        "attribute": {
+        "attestationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Attribute",
+          "displayName": "AttestationDigest",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -238,6 +256,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "emittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EmittedAt",
           "required": true,
           "typeClasses": []
         },
@@ -303,13 +330,40 @@
             }
           }
         },
-        "txId": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TxId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RouteId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceAction": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceAction",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,15 +372,6 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ValidTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -339,12 +384,12 @@
           "required": true,
           "typeClasses": []
         },
-        "value": {
+        "verified": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "Value",
+          "displayName": "Verified",
           "required": true,
           "typeClasses": []
         }
@@ -354,7 +399,7 @@
     },
     "initiate-directional-felling": {
       "apiName": "initiate-directional-felling",
-      "description": "Creates a new directional felling plan for a target stand, enforcing safety and regeneration constraints.",
+      "description": "Creates a new directional felling plan for a marked tree, validating fall line safety and old-growth protection constraints.",
       "displayName": "Initiate Directional Felling",
       "operations": [
         {
@@ -363,12 +408,12 @@
         }
       ],
       "parameters": {
-        "cellId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -379,15 +424,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "createdTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -470,6 +506,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "planId": {
           "dataType": {
             "type": "string"
@@ -479,31 +524,49 @@
           "required": true,
           "typeClasses": []
         },
-        "regenerationCommitment": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "RegenerationCommitment",
-          "required": false,
-          "typeClasses": []
-        },
-        "targetStandId": {
+        "planStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetStandId",
+          "displayName": "PlanStatus",
           "required": true,
           "typeClasses": []
         },
-        "unsafeFallLine": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "safetyCorridorRadiusMeters": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SafetyCorridorRadiusMeters",
+          "required": true,
+          "typeClasses": []
+        },
+        "standId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StandId",
+          "required": false,
+          "typeClasses": []
+        },
+        "unsafeFallLineDetected": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "UnsafeFallLine",
-          "required": true,
+          "displayName": "UnsafeFallLineDetected",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,8 +593,8 @@
     },
     "transition-harvester-state": {
       "apiName": "transition-harvester-state",
-      "description": "Advances the harvester cell state machine through its operational lifecycle.",
-      "displayName": "Transition Harvester Cell State",
+      "description": "Advances the harvester cell state machine from one state to another (e.g., IDLE → FELLING → BUCKING).",
+      "displayName": "Transition Harvester State",
       "operations": [
         {
           "objectTypeApiName": "HarvesterCell",
@@ -539,13 +602,13 @@
         }
       ],
       "parameters": {
-        "activeFellingCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ActiveFellingCount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "cellId": {
@@ -646,21 +709,48 @@
             }
           }
         },
-        "lastCalibrationTimestamp": {
+        "lastActiveAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastCalibrationTimestamp",
+          "displayName": "LastActiveAt",
           "required": false,
           "typeClasses": []
         },
-        "operatorSafetyClearance": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "OperatorSafetyClearance",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operatorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperatorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalLogsProcessed": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalLogsProcessed",
           "required": true,
           "typeClasses": []
         },
@@ -688,7 +778,7 @@
     },
     "validate-extraction-route": {
       "apiName": "validate-extraction-route",
-      "description": "Checks an extraction route against soil load capacity to prevent rutting.",
+      "description": "Runs soil rutting analysis and egress-permission checks, producing a validation digest for the route.",
       "displayName": "Validate Extraction Route",
       "operations": [
         {
@@ -697,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -777,22 +876,40 @@
             }
           }
         },
-        "lastInspectionTimestamp": {
+        "logId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastInspectionTimestamp",
+          "displayName": "LogId",
           "required": false,
           "typeClasses": []
         },
-        "routeActive": {
+        "maxLoadTons": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "RouteActive",
+          "displayName": "MaxLoadTons",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "routeId": {
@@ -804,21 +921,21 @@
           "required": true,
           "typeClasses": []
         },
-        "routeLengthMeters": {
+        "routeStatus": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RouteLengthMeters",
+          "displayName": "RouteStatus",
           "required": true,
           "typeClasses": []
         },
-        "soilLoadCapacity": {
+        "ruttingRiskScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SoilLoadCapacity",
+          "displayName": "RuttingRiskScore",
           "required": true,
           "typeClasses": []
         },
@@ -828,6 +945,15 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ValidatedAt",
           "required": false,
           "typeClasses": []
         },
@@ -847,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-soma under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DatomRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,11 +1084,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "attestedLogs",
-          "cardinality": "MANY",
-          "displayName": "attestedLogs",
-          "linkTypeRid": "ri.DatomRecord.datom-attests-log.TimberLog",
-          "objectTypeApiName": "TimberLog",
+          "apiName": "sourceRoute",
+          "cardinality": "ONE",
+          "displayName": "sourceRoute",
+          "foreignKeyPropertyApiName": "routeId",
+          "linkTypeRid": "ri.ExtractionRoute.extraction-route-emits-datom-record.DatomRecord",
+          "objectTypeApiName": "ExtractionRoute",
           "status": "ACTIVE"
         }
       ],
@@ -978,7 +1097,7 @@
         "aliases": [],
         "apiName": "DatomRecord",
         "datasources": [],
-        "description": "An EAVT datom log entry emitted by soma methods for kotoba attestation and audit.",
+        "description": "An immutable datom attestation record binding actions to the Kotoba EA ledger.",
         "displayName": "Datom Record",
         "icon": {
           "color": "#2D72D2",
@@ -988,24 +1107,24 @@
         "pluralDisplayName": "",
         "primaryKey": "datomId",
         "properties": {
-          "attested": {
+          "attestationDigest": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Attested",
-            "rid": "ri.DatomRecord.attested",
+            "displayName": "AttestationDigest",
+            "rid": "ri.DatomRecord.attestationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attribute": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Attribute",
-            "rid": "ri.DatomRecord.attribute",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1048,6 +1167,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "emittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EmittedAt",
+            "rid": "ri.DatomRecord.emittedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1072,12 +1203,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "txId": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TxId",
-            "rid": "ri.DatomRecord.txId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RouteId",
+            "rid": "ri.DatomRecord.routeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceAction": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceAction",
+            "rid": "ri.DatomRecord.sourceAction",
             "status": {
               "type": "active"
             },
@@ -1096,18 +1263,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "validTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ValidTimestamp",
-            "rid": "ri.DatomRecord.validTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "validationDigest": {
             "dataType": {
               "type": "string"
@@ -1120,12 +1275,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "value": {
+          "verified": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "Value",
-            "rid": "ri.DatomRecord.value",
+            "displayName": "Verified",
+            "rid": "ri.DatomRecord.verified",
             "status": {
               "type": "active"
             },
@@ -1142,7 +1297,7 @@
     "ExtractionRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1151,11 +1306,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "servedStands",
+          "apiName": "logRecord",
+          "cardinality": "ONE",
+          "displayName": "logRecord",
+          "foreignKeyPropertyApiName": "logId",
+          "linkTypeRid": "ri.TimberLog.timber-log-assigned-to-extraction-route.ExtractionRoute",
+          "objectTypeApiName": "TimberLog",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "emittedDatomRecords",
           "cardinality": "MANY",
-          "displayName": "servedStands",
-          "linkTypeRid": "ri.ExtractionRoute.route-serves-stand.ForestryStand",
-          "objectTypeApiName": "ForestryStand",
+          "displayName": "emittedDatomRecords",
+          "linkTypeRid": "ri.ExtractionRoute.extraction-route-emits-datom-record.DatomRecord",
+          "objectTypeApiName": "DatomRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1163,7 +1327,7 @@
         "aliases": [],
         "apiName": "ExtractionRoute",
         "datasources": [],
-        "description": "A planned extraction route for moving logs out of the stand without rutting the soil.",
+        "description": "A validated extraction route through the stand minimizing soil rutting and road damage.",
         "displayName": "Extraction Route",
         "icon": {
           "color": "#2D72D2",
@@ -1173,6 +1337,18 @@
         "pluralDisplayName": "",
         "primaryKey": "routeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExtractionRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1221,24 +1397,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastInspectionTimestamp": {
+          "logId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastInspectionTimestamp",
-            "rid": "ri.ExtractionRoute.lastInspectionTimestamp",
+            "displayName": "LogId",
+            "rid": "ri.ExtractionRoute.logId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeActive": {
+          "maxLoadTons": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "RouteActive",
-            "rid": "ri.ExtractionRoute.routeActive",
+            "displayName": "MaxLoadTons",
+            "rid": "ri.ExtractionRoute.maxLoadTons",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExtractionRoute.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExtractionRoute.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1257,24 +1457,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeLengthMeters": {
+          "routeStatus": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RouteLengthMeters",
-            "rid": "ri.ExtractionRoute.routeLengthMeters",
+            "displayName": "RouteStatus",
+            "rid": "ri.ExtractionRoute.routeStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "soilLoadCapacity": {
+          "ruttingRiskScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SoilLoadCapacity",
-            "rid": "ri.ExtractionRoute.soilLoadCapacity",
+            "displayName": "RuttingRiskScore",
+            "rid": "ri.ExtractionRoute.ruttingRiskScore",
             "status": {
               "type": "active"
             },
@@ -1287,6 +1487,18 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.ExtractionRoute.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidatedAt",
+            "rid": "ri.ExtractionRoute.validatedAt",
             "status": {
               "type": "active"
             },
@@ -1315,7 +1527,7 @@
     "FellingPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1324,20 +1536,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "fellingPlans",
-          "cardinality": "MANY",
-          "displayName": "fellingPlans",
-          "linkTypeRid": "ri.FellingPlan.plan-targets-stand.ForestryStand",
+          "apiName": "parentStand",
+          "cardinality": "ONE",
+          "displayName": "parentStand",
+          "foreignKeyPropertyApiName": "standId",
+          "linkTypeRid": "ri.ForestryStand.stand-contains-felling-plan.FellingPlan",
           "objectTypeApiName": "ForestryStand",
           "status": "ACTIVE"
         },
         {
-          "apiName": "assignedCell",
-          "cardinality": "ONE",
-          "displayName": "assignedCell",
-          "foreignKeyPropertyApiName": "cellId",
-          "linkTypeRid": "ri.HarvesterCell.cell-executes-plan.FellingPlan",
-          "objectTypeApiName": "HarvesterCell",
+          "apiName": "timberLogs",
+          "cardinality": "MANY",
+          "displayName": "timberLogs",
+          "linkTypeRid": "ri.FellingPlan.felling-plan-yields-timber-log.TimberLog",
+          "objectTypeApiName": "TimberLog",
           "status": "ACTIVE"
         }
       ],
@@ -1345,7 +1557,7 @@
         "aliases": [],
         "apiName": "FellingPlan",
         "datasources": [],
-        "description": "A directional felling plan specifying which trees to fell, fall lines, and safety constraints.",
+        "description": "Directional felling plan specifying fall lines, safety corridors, and tree-by-tree sequence.",
         "displayName": "Felling Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1355,12 +1567,12 @@
         "pluralDisplayName": "",
         "primaryKey": "planId",
         "properties": {
-          "cellId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellId",
-            "rid": "ri.FellingPlan.cellId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FellingPlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1373,18 +1585,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.FellingPlan.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedTimestamp",
-            "rid": "ri.FellingPlan.createdTimestamp",
             "status": {
               "type": "active"
             },
@@ -1439,6 +1639,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FellingPlan.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "planId": {
             "dataType": {
               "type": "string"
@@ -1451,36 +1663,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regenerationCommitment": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "RegenerationCommitment",
-            "rid": "ri.FellingPlan.regenerationCommitment",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetStandId": {
+          "planStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetStandId",
-            "rid": "ri.FellingPlan.targetStandId",
+            "displayName": "PlanStatus",
+            "rid": "ri.FellingPlan.planStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unsafeFallLine": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FellingPlan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "safetyCorridorRadiusMeters": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SafetyCorridorRadiusMeters",
+            "rid": "ri.FellingPlan.safetyCorridorRadiusMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "standId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StandId",
+            "rid": "ri.FellingPlan.standId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unsafeFallLineDetected": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "UnsafeFallLine",
-            "rid": "ri.FellingPlan.unsafeFallLine",
+            "displayName": "UnsafeFallLineDetected",
+            "rid": "ri.FellingPlan.unsafeFallLineDetected",
             "status": {
               "type": "active"
             },
@@ -1521,7 +1757,7 @@
     "ForestryStand": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1530,29 +1766,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "timberLogs",
+          "apiName": "fellingPlans",
           "cardinality": "MANY",
-          "displayName": "timberLogs",
-          "linkTypeRid": "ri.ForestryStand.stand-contains-tree.TimberLog",
-          "objectTypeApiName": "TimberLog",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "targetStand",
-          "cardinality": "ONE",
-          "displayName": "targetStand",
-          "foreignKeyPropertyApiName": "planId",
-          "linkTypeRid": "ri.FellingPlan.plan-targets-stand.ForestryStand",
+          "displayName": "fellingPlans",
+          "linkTypeRid": "ri.ForestryStand.stand-contains-felling-plan.FellingPlan",
           "objectTypeApiName": "FellingPlan",
           "status": "ACTIVE"
         },
         {
-          "apiName": "primaryRoute",
+          "apiName": "activeCell",
           "cardinality": "ONE",
-          "displayName": "primaryRoute",
-          "foreignKeyPropertyApiName": "routeId",
-          "linkTypeRid": "ri.ExtractionRoute.route-serves-stand.ForestryStand",
-          "objectTypeApiName": "ExtractionRoute",
+          "displayName": "activeCell",
+          "foreignKeyPropertyApiName": "cellId",
+          "linkTypeRid": "ri.HarvesterCell.harvester-cell-operates-in-stand.ForestryStand",
+          "objectTypeApiName": "HarvesterCell",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.soma-forestry-ontology-to-repository-anchor.ForestryStand",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.soma-forestry-ontology-to-canonical-parent.ForestryStand",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1560,7 +1805,7 @@
         "aliases": [],
         "apiName": "ForestryStand",
         "datasources": [],
-        "description": "A mapped forest stand containing trees eligible or ineligible for selective felling operations.",
+        "description": "A mapped forest compartment containing marked trees, soil class, and harvest eligibility.",
         "displayName": "Forestry Stand",
         "icon": {
           "color": "#2D72D2",
@@ -1570,6 +1815,42 @@
         "pluralDisplayName": "",
         "primaryKey": "standId",
         "properties": {
+          "areaHectares": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AreaHectares",
+            "rid": "ri.ForestryStand.areaHectares",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ForestryStand.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CellId",
+            "rid": "ri.ForestryStand.cellId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1618,72 +1899,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSurveyTimestamp": {
+          "lastSurveyedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastSurveyTimestamp",
-            "rid": "ri.ForestryStand.lastSurveyTimestamp",
+            "displayName": "LastSurveyedAt",
+            "rid": "ri.ForestryStand.lastSurveyedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planId": {
+          "oldGrowthProtected": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "OldGrowthProtected",
+            "rid": "ri.ForestryStand.oldGrowthProtected",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlanId",
-            "rid": "ri.ForestryStand.planId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ForestryStand.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "protectedTreeCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ProtectedTreeCount",
-            "rid": "ri.ForestryStand.protectedTreeCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "regionCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionCode",
-            "rid": "ri.ForestryStand.regionCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ForestryStand.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeId": {
+          "soilClass": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteId",
-            "rid": "ri.ForestryStand.routeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "soilCompactionRisk": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "SoilCompactionRisk",
-            "rid": "ri.ForestryStand.soilCompactionRisk",
+            "displayName": "SoilClass",
+            "rid": "ri.ForestryStand.soilClass",
             "status": {
               "type": "active"
             },
@@ -1702,12 +1971,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalTrees": {
+          "standName": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TotalTrees",
-            "rid": "ri.ForestryStand.totalTrees",
+            "displayName": "StandName",
+            "rid": "ri.ForestryStand.standName",
             "status": {
               "type": "active"
             },
@@ -1748,7 +2017,7 @@
     "HarvesterCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1757,11 +2026,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "executedPlans",
+          "apiName": "operatedStands",
           "cardinality": "MANY",
-          "displayName": "executedPlans",
-          "linkTypeRid": "ri.HarvesterCell.cell-executes-plan.FellingPlan",
-          "objectTypeApiName": "FellingPlan",
+          "displayName": "operatedStands",
+          "linkTypeRid": "ri.HarvesterCell.harvester-cell-operates-in-stand.ForestryStand",
+          "objectTypeApiName": "ForestryStand",
           "status": "ACTIVE"
         }
       ],
@@ -1769,7 +2038,7 @@
         "aliases": [],
         "apiName": "HarvesterCell",
         "datasources": [],
-        "description": "A robotics harvester cell responsible for directional felling and bucking operations.",
+        "description": "A robotics harvester unit operating within a forestry stand with state machine tracking.",
         "displayName": "Harvester Cell",
         "icon": {
           "color": "#2D72D2",
@@ -1779,12 +2048,12 @@
         "pluralDisplayName": "",
         "primaryKey": "cellId",
         "properties": {
-          "activeFellingCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ActiveFellingCount",
-            "rid": "ri.HarvesterCell.activeFellingCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HarvesterCell.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1863,24 +2132,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastCalibrationTimestamp": {
+          "lastActiveAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastCalibrationTimestamp",
-            "rid": "ri.HarvesterCell.lastCalibrationTimestamp",
+            "displayName": "LastActiveAt",
+            "rid": "ri.HarvesterCell.lastActiveAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operatorSafetyClearance": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "OperatorSafetyClearance",
-            "rid": "ri.HarvesterCell.operatorSafetyClearance",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HarvesterCell.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operatorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperatorId",
+            "rid": "ri.HarvesterCell.operatorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HarvesterCell.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalLogsProcessed": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalLogsProcessed",
+            "rid": "ri.HarvesterCell.totalLogsProcessed",
             "status": {
               "type": "active"
             },
@@ -1921,7 +2226,7 @@
     "TimberLog": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1930,21 +2235,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceStand",
+          "apiName": "sourceFellingPlan",
           "cardinality": "ONE",
-          "displayName": "sourceStand",
-          "foreignKeyPropertyApiName": "standId",
-          "linkTypeRid": "ri.ForestryStand.stand-contains-tree.TimberLog",
-          "objectTypeApiName": "ForestryStand",
+          "displayName": "sourceFellingPlan",
+          "foreignKeyPropertyApiName": "planId",
+          "linkTypeRid": "ri.FellingPlan.felling-plan-yields-timber-log.TimberLog",
+          "objectTypeApiName": "FellingPlan",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceDatom",
-          "cardinality": "ONE",
-          "displayName": "sourceDatom",
-          "foreignKeyPropertyApiName": "datomId",
-          "linkTypeRid": "ri.DatomRecord.datom-attests-log.TimberLog",
-          "objectTypeApiName": "DatomRecord",
+          "apiName": "assignedRoutes",
+          "cardinality": "MANY",
+          "displayName": "assignedRoutes",
+          "linkTypeRid": "ri.TimberLog.timber-log-assigned-to-extraction-route.ExtractionRoute",
+          "objectTypeApiName": "ExtractionRoute",
           "status": "ACTIVE"
         }
       ],
@@ -1952,7 +2256,7 @@
         "aliases": [],
         "apiName": "TimberLog",
         "datasources": [],
-        "description": "A bucked log extracted from a felled tree, tracked through extraction and loadout.",
+        "description": "A bucked timber log with species, dimensions, and extraction readiness.",
         "displayName": "Timber Log",
         "icon": {
           "color": "#2D72D2",
@@ -1962,6 +2266,30 @@
         "pluralDisplayName": "",
         "primaryKey": "logId",
         "properties": {
+          "buckTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "BuckTimestamp",
+            "rid": "ri.TimberLog.buckTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TimberLog.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1974,12 +2302,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datomId": {
+          "diameterCm": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "DatomId",
-            "rid": "ri.TimberLog.datomId",
+            "displayName": "DiameterCm",
+            "rid": "ri.TimberLog.diameterCm",
             "status": {
               "type": "active"
             },
@@ -2010,12 +2338,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "extractionComplete": {
+          "extractionReady": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "ExtractionComplete",
-            "rid": "ri.TimberLog.extractionComplete",
+            "displayName": "ExtractionReady",
+            "rid": "ri.TimberLog.extractionReady",
             "status": {
               "type": "active"
             },
@@ -2034,6 +2362,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lengthMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LengthMeters",
+            "rid": "ri.TimberLog.lengthMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "logId": {
             "dataType": {
               "type": "string"
@@ -2046,60 +2386,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "logLengthMeters": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "LogLengthMeters",
-            "rid": "ri.TimberLog.logLengthMeters",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "logVolumeCubicMeters": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "LogVolumeCubicMeters",
-            "rid": "ri.TimberLog.logVolumeCubicMeters",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ruttingIncident": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "RuttingIncident",
-            "rid": "ri.TimberLog.ruttingIncident",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceTreeId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceTreeId",
-            "rid": "ri.TimberLog.sourceTreeId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TimberLog.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "standId": {
+          "planId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StandId",
-            "rid": "ri.TimberLog.standId",
+            "displayName": "PlanId",
+            "rid": "ri.TimberLog.planId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TimberLog.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "species": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Species",
+            "rid": "ri.TimberLog.species",
             "status": {
               "type": "active"
             },
@@ -2136,54 +2464,176 @@
         "titleProperty": "logId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "somaForestryOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "somaForestryOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.soma-forestry-ontology-to-repository-anchor.ForestryStand",
+          "objectTypeApiName": "ForestryStand",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "somaForestryOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "somaForestryOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.soma-forestry-ontology-to-canonical-parent.ForestryStand",
+          "objectTypeApiName": "ForestryStand",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSoma",
-    "description": "Ontology for selective and regenerative directional felling, bucking, and log extraction operations within the soma forestry robotics domain.",
+    "description": "Governed ontology for directional felling, bucking, and extraction operations across regenerative forestry stands.",
     "displayName": "Soma Forestry Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-soma-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

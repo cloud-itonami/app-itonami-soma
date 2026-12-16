@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TimberLog } from './TimberLog.js';
+import type { ExtractionRoute } from './ExtractionRoute.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,39 @@ import type {
 
 export namespace DatomRecord {
   export type PropertyKeys =
-    | 'attested'
-    | 'attribute'
+    | 'attestationDigest'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'datomId'
     | 'egressPermitted'
+    | 'emittedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'txId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'routeId'
+    | 'sourceAction'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validTimestamp'
-    | 'value';
+    | 'verified';
 
   export interface Links {
-    readonly attestedLogs: TimberLog.ObjectSet;
+    readonly sourceRoute: $SingleLinkAccessor<ExtractionRoute>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Attested'
+     *   display name: 'AttestationDigest'
      */
-    readonly attested: $PropType['boolean'] | undefined;
+    readonly attestationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Attribute'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attribute: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,6 +71,12 @@ export namespace DatomRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EmittedAt'
+     */
+    readonly emittedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,9 +89,27 @@ export namespace DatomRecord {
     /**
      *   property status: active
      *
-     *   display name: 'TxId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly txId: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RouteId'
+     */
+    readonly routeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceAction'
+     */
+    readonly sourceAction: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,15 +125,9 @@ export namespace DatomRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ValidTimestamp'
+     *   display name: 'Verified'
      */
-    readonly validTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Value'
-     */
-    readonly value: $PropType['string'] | undefined;
+    readonly verified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface DatomRecord extends $ObjectTypeDefinition {
     strictProps: DatomRecord.StrictProps;
     requiredProps: 'datomId';
     apiName: 'DatomRecord';
-    description: 'An EAVT datom log entry emitted by soma methods for kotoba attestation and audit.';
+    description: 'An immutable datom attestation record binding actions to the Kotoba EA ledger.';
     displayName: 'Datom Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface DatomRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestedLogs: $ObjectMetadata.Link<TimberLog, true>;
+      sourceRoute: $ObjectMetadata.Link<ExtractionRoute, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'datomId';
@@ -161,15 +182,15 @@ export interface DatomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Attested'
+       *   display name: 'AttestationDigest'
        */
-      attested: $PropertyDef<'boolean', 'nullable', 'single'>;
+      attestationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Attribute'
+       *   display name: 'CanonicalTargetId'
        */
-      attribute: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,6 +212,12 @@ export interface DatomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EmittedAt'
+       */
+      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,9 +230,27 @@ export interface DatomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TxId'
+       *   display name: 'OntologyVerificationState'
        */
-      txId: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RouteId'
+       */
+      routeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceAction'
+       */
+      sourceAction: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,15 +266,9 @@ export interface DatomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidTimestamp'
+       *   display name: 'Verified'
        */
-      validTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Value'
-       */
-      value: $PropertyDef<'string', 'nullable', 'single'>;
+      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.DatomRecord';
     status: 'ACTIVE';

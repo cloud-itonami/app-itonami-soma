@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FellingPlan } from './FellingPlan.js';
+import type { ForestryStand } from './ForestryStand.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,32 @@ import type {
 
 export namespace HarvesterCell {
   export type PropertyKeys =
-    | 'activeFellingCount'
+    | 'canonicalTargetId'
     | 'cellId'
     | 'cellState'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastCalibrationTimestamp'
-    | 'operatorSafetyClearance'
+    | 'lastActiveAt'
+    | 'ontologyVerificationState'
+    | 'operatorId'
+    | 'repositoryAnchorId'
+    | 'totalLogsProcessed'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly executedPlans: FellingPlan.ObjectSet;
+    readonly operatedStands: ForestryStand.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveFellingCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeFellingCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +82,33 @@ export namespace HarvesterCell {
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibrationTimestamp'
+     *   display name: 'LastActiveAt'
      */
-    readonly lastCalibrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastActiveAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorSafetyClearance'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorSafetyClearance: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperatorId'
+     */
+    readonly operatorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalLogsProcessed'
+     */
+    readonly totalLogsProcessed: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface HarvesterCell extends $ObjectTypeDefinition {
     strictProps: HarvesterCell.StrictProps;
     requiredProps: 'cellId';
     apiName: 'HarvesterCell';
-    description: 'A robotics harvester cell responsible for directional felling and bucking operations.';
+    description: 'A robotics harvester unit operating within a forestry stand with state machine tracking.';
     displayName: 'Harvester Cell';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface HarvesterCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      executedPlans: $ObjectMetadata.Link<FellingPlan, true>;
+      operatedStands: $ObjectMetadata.Link<ForestryStand, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'cellId';
@@ -154,9 +175,9 @@ export interface HarvesterCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveFellingCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeFellingCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,33 @@ export interface HarvesterCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibrationTimestamp'
+       *   display name: 'LastActiveAt'
        */
-      lastCalibrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorSafetyClearance'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorSafetyClearance: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperatorId'
+       */
+      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalLogsProcessed'
+       */
+      totalLogsProcessed: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

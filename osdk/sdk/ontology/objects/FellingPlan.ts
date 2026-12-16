@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ForestryStand } from './ForestryStand.js';
-import type { HarvesterCell } from './HarvesterCell.js';
+import type { TimberLog } from './TimberLog.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +18,40 @@ import type {
 
 export namespace FellingPlan {
   export type PropertyKeys =
-    | 'cellId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'createdTimestamp'
     | 'egressPermitted'
     | 'executionMode'
     | 'fallLineAngle'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'planId'
-    | 'regenerationCommitment'
-    | 'targetStandId'
-    | 'unsafeFallLine'
+    | 'planStatus'
+    | 'repositoryAnchorId'
+    | 'safetyCorridorRadiusMeters'
+    | 'standId'
+    | 'unsafeFallLineDetected'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedCell: $SingleLinkAccessor<HarvesterCell>;
-    readonly fellingPlans: ForestryStand.ObjectSet;
+    readonly parentStand: $SingleLinkAccessor<ForestryStand>;
+    readonly timberLogs: TimberLog.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CreatedTimestamp'
-     */
-    readonly createdTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +79,45 @@ export namespace FellingPlan {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PlanId'
      */
     readonly planId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegenerationCommitment'
+     *   display name: 'PlanStatus'
      */
-    readonly regenerationCommitment: $PropType['boolean'] | undefined;
+    readonly planStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetStandId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetStandId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnsafeFallLine'
+     *   display name: 'SafetyCorridorRadiusMeters'
      */
-    readonly unsafeFallLine: $PropType['boolean'] | undefined;
+    readonly safetyCorridorRadiusMeters: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StandId'
+     */
+    readonly standId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnsafeFallLineDetected'
+     */
+    readonly unsafeFallLineDetected: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +160,7 @@ export interface FellingPlan extends $ObjectTypeDefinition {
     strictProps: FellingPlan.StrictProps;
     requiredProps: 'planId';
     apiName: 'FellingPlan';
-    description: 'A directional felling plan specifying which trees to fell, fall lines, and safety constraints.';
+    description: 'Directional felling plan specifying fall lines, safety corridors, and tree-by-tree sequence.';
     displayName: 'Felling Plan';
     icon: {
       type: 'blueprint';
@@ -155,14 +169,14 @@ export interface FellingPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedCell: $ObjectMetadata.Link<HarvesterCell, false>;
-      fellingPlans: $ObjectMetadata.Link<ForestryStand, true>;
+      parentStand: $ObjectMetadata.Link<ForestryStand, false>;
+      timberLogs: $ObjectMetadata.Link<TimberLog, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'planId';
@@ -171,21 +185,15 @@ export interface FellingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CreatedTimestamp'
-       */
-      createdTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +221,45 @@ export interface FellingPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PlanId'
        */
       planId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegenerationCommitment'
+       *   display name: 'PlanStatus'
        */
-      regenerationCommitment: $PropertyDef<'boolean', 'nullable', 'single'>;
+      planStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetStandId'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetStandId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnsafeFallLine'
+       *   display name: 'SafetyCorridorRadiusMeters'
        */
-      unsafeFallLine: $PropertyDef<'boolean', 'nullable', 'single'>;
+      safetyCorridorRadiusMeters: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StandId'
+       */
+      standId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnsafeFallLineDetected'
+       */
+      unsafeFallLineDetected: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

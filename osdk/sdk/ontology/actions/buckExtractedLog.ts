@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace buckExtractedLog {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    buckTimestamp: {
+      displayName: 'BuckTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    datomId: {
-      displayName: 'DatomId';
+    diameterCm: {
+      displayName: 'DiameterCm';
       multiplicity: false;
-      nullable: true;
-      type: 'string';
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,8 +47,8 @@ export namespace buckExtractedLog {
       nullable: false;
       type: 'string';
     };
-    extractionComplete: {
-      displayName: 'ExtractionComplete';
+    extractionReady: {
+      displayName: 'ExtractionReady';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -47,40 +59,40 @@ export namespace buckExtractedLog {
       nullable: false;
       type: 'string';
     };
+    lengthMeters: {
+      displayName: 'LengthMeters';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     logId: {
       displayName: 'LogId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    logLengthMeters: {
-      displayName: 'LogLengthMeters';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    logVolumeCubicMeters: {
-      displayName: 'LogVolumeCubicMeters';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    ruttingIncident: {
-      displayName: 'RuttingIncident';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    sourceTreeId: {
-      displayName: 'SourceTreeId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    standId: {
-      displayName: 'StandId';
+    planId: {
+      displayName: 'PlanId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    species: {
+      displayName: 'Species';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,32 +110,36 @@ export namespace buckExtractedLog {
   };
 
   /**
-   * Bucks a felled tree stem into value-maximizing logs and records volume metrics.
+   * Records bucking completion for a timber log, computing final dimensions and marking extraction readiness.
    */
   export interface Params {
+    readonly buckTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly datomId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly diameterCm: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly extractionComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly extractionReady?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly lengthMeters: ActionParam.PrimitiveType<'double'>;
+
     readonly logId: ActionParam.PrimitiveType<'string'>;
 
-    readonly logLengthMeters: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly logVolumeCubicMeters: ActionParam.PrimitiveType<'double'>;
+    readonly planId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruttingIncident?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceTreeId: ActionParam.PrimitiveType<'string'>;
-
-    readonly standId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly species: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +149,7 @@ export namespace buckExtractedLog {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Bucks a felled tree stem into value-maximizing logs and records volume metrics.
+     * Records bucking completion for a timber log, computing final dimensions and marking extraction readiness.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: buckExtractedLog.Params,
@@ -148,31 +164,33 @@ export namespace buckExtractedLog {
 }
 
 /**
- * Bucks a felled tree stem into value-maximizing logs and records volume metrics.
+ * Records bucking completion for a timber log, computing final dimensions and marking extraction readiness.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [buckTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [datomId]
+ * @param {ActionParam.PrimitiveType<"double">} diameterCm
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"boolean">} [extractionComplete]
+ * @param {ActionParam.PrimitiveType<"boolean">} [extractionReady]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"double">} lengthMeters
  * @param {ActionParam.PrimitiveType<"string">} logId
- * @param {ActionParam.PrimitiveType<"double">} logLengthMeters
- * @param {ActionParam.PrimitiveType<"double">} logVolumeCubicMeters
- * @param {ActionParam.PrimitiveType<"boolean">} [ruttingIncident]
- * @param {ActionParam.PrimitiveType<"string">} sourceTreeId
- * @param {ActionParam.PrimitiveType<"string">} [standId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [planId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} species
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface buckExtractedLog extends ActionDefinition<buckExtractedLog.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'buckExtractedLog';
-    description: 'Bucks a felled tree stem into value-maximizing logs and records volume metrics.';
+    description: 'Records bucking completion for a timber log, computing final dimensions and marking extraction readiness.';
     displayName: 'Buck Extracted Log';
     modifiedEntities: {
       TimberLog: {
