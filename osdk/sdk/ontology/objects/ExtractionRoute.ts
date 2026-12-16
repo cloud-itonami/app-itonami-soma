@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ForestryStand } from './ForestryStand.js';
+import type { TimberLog } from './TimberLog.js';
+import type { DatomRecord } from './DatomRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,34 @@ import type {
 
 export namespace ExtractionRoute {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastInspectionTimestamp'
-    | 'routeActive'
+    | 'logId'
+    | 'maxLoadTons'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'routeId'
-    | 'routeLengthMeters'
-    | 'soilLoadCapacity'
+    | 'routeStatus'
+    | 'ruttingRiskScore'
     | 'updatedAt'
+    | 'validatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly servedStands: ForestryStand.ObjectSet;
+    readonly emittedDatomRecords: DatomRecord.ObjectSet;
+    readonly logRecord: $SingleLinkAccessor<TimberLog>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +73,27 @@ export namespace ExtractionRoute {
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionTimestamp'
+     *   display name: 'LogId'
      */
-    readonly lastInspectionTimestamp: $PropType['timestamp'] | undefined;
+    readonly logId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteActive'
+     *   display name: 'MaxLoadTons'
      */
-    readonly routeActive: $PropType['boolean'] | undefined;
+    readonly maxLoadTons: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,21 +103,27 @@ export namespace ExtractionRoute {
     /**
      *   property status: active
      *
-     *   display name: 'RouteLengthMeters'
+     *   display name: 'RouteStatus'
      */
-    readonly routeLengthMeters: $PropType['double'] | undefined;
+    readonly routeStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SoilLoadCapacity'
+     *   display name: 'RuttingRiskScore'
      */
-    readonly soilLoadCapacity: $PropType['double'] | undefined;
+    readonly ruttingRiskScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidatedAt'
+     */
+    readonly validatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface ExtractionRoute extends $ObjectTypeDefinition {
     strictProps: ExtractionRoute.StrictProps;
     requiredProps: 'routeId';
     apiName: 'ExtractionRoute';
-    description: 'A planned extraction route for moving logs out of the stand without rutting the soil.';
+    description: 'A validated extraction route through the stand minimizing soil rutting and road damage.';
     displayName: 'Extraction Route';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,25 @@ export interface ExtractionRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servedStands: $ObjectMetadata.Link<ForestryStand, true>;
+      emittedDatomRecords: $ObjectMetadata.Link<DatomRecord, true>;
+      logRecord: $ObjectMetadata.Link<TimberLog, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'routeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,15 +215,27 @@ export interface ExtractionRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionTimestamp'
+       *   display name: 'LogId'
        */
-      lastInspectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      logId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteActive'
+       *   display name: 'MaxLoadTons'
        */
-      routeActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      maxLoadTons: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +245,27 @@ export interface ExtractionRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RouteLengthMeters'
+       *   display name: 'RouteStatus'
        */
-      routeLengthMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      routeStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SoilLoadCapacity'
+       *   display name: 'RuttingRiskScore'
        */
-      soilLoadCapacity: $PropertyDef<'double', 'nullable', 'single'>;
+      ruttingRiskScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidatedAt'
+       */
+      validatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

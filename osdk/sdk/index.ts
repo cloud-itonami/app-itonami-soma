@@ -15,7 +15,9 @@ export {
   ExtractionRoute,
   FellingPlan,
   ForestryStand,
+  RepositoryAnchor,
   HarvesterCell,
+  SekaiShushuDomain,
   TimberLog,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

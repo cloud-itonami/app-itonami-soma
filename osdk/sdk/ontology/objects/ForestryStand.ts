@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TimberLog } from './TimberLog.js';
 import type { FellingPlan } from './FellingPlan.js';
-import type { ExtractionRoute } from './ExtractionRoute.js';
+import type { HarvesterCell } from './HarvesterCell.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,28 +20,49 @@ import type {
 
 export namespace ForestryStand {
   export type PropertyKeys =
+    | 'areaHectares'
+    | 'canonicalTargetId'
+    | 'cellId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastSurveyTimestamp'
-    | 'planId'
-    | 'protectedTreeCount'
-    | 'regionCode'
-    | 'routeId'
-    | 'soilCompactionRisk'
+    | 'lastSurveyedAt'
+    | 'oldGrowthProtected'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'soilClass'
     | 'standId'
-    | 'totalTrees'
+    | 'standName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly primaryRoute: $SingleLinkAccessor<ExtractionRoute>;
-    readonly targetStand: $SingleLinkAccessor<FellingPlan>;
-    readonly timberLogs: TimberLog.ObjectSet;
+    readonly activeCell: $SingleLinkAccessor<HarvesterCell>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly fellingPlans: FellingPlan.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AreaHectares'
+     */
+    readonly areaHectares: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellId'
+     */
+    readonly cellId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,39 +90,33 @@ export namespace ForestryStand {
     /**
      *   property status: active
      *
-     *   display name: 'LastSurveyTimestamp'
+     *   display name: 'LastSurveyedAt'
      */
-    readonly lastSurveyTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastSurveyedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'OldGrowthProtected'
      */
-    readonly planId: $PropType['string'] | undefined;
+    readonly oldGrowthProtected: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProtectedTreeCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly protectedTreeCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'SoilClass'
      */
-    readonly routeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SoilCompactionRisk'
-     */
-    readonly soilCompactionRisk: $PropType['double'] | undefined;
+    readonly soilClass: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,9 +126,9 @@ export namespace ForestryStand {
     /**
      *   property status: active
      *
-     *   display name: 'TotalTrees'
+     *   display name: 'StandName'
      */
-    readonly totalTrees: $PropType['integer'] | undefined;
+    readonly standName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -155,7 +171,7 @@ export interface ForestryStand extends $ObjectTypeDefinition {
     strictProps: ForestryStand.StrictProps;
     requiredProps: 'standId';
     apiName: 'ForestryStand';
-    description: 'A mapped forest stand containing trees eligible or ineligible for selective felling operations.';
+    description: 'A mapped forest compartment containing marked trees, soil class, and harvest eligibility.';
     displayName: 'Forestry Stand';
     icon: {
       type: 'blueprint';
@@ -164,20 +180,39 @@ export interface ForestryStand extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      primaryRoute: $ObjectMetadata.Link<ExtractionRoute, false>;
-      targetStand: $ObjectMetadata.Link<FellingPlan, false>;
-      timberLogs: $ObjectMetadata.Link<TimberLog, true>;
+      activeCell: $ObjectMetadata.Link<HarvesterCell, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      fellingPlans: $ObjectMetadata.Link<FellingPlan, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'standId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AreaHectares'
+       */
+      areaHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellId'
+       */
+      cellId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,39 +240,33 @@ export interface ForestryStand extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSurveyTimestamp'
+       *   display name: 'LastSurveyedAt'
        */
-      lastSurveyTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastSurveyedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'OldGrowthProtected'
        */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
+      oldGrowthProtected: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProtectedTreeCount'
+       *   display name: 'OntologyVerificationState'
        */
-      protectedTreeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'SoilClass'
        */
-      routeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SoilCompactionRisk'
-       */
-      soilCompactionRisk: $PropertyDef<'double', 'nullable', 'single'>;
+      soilClass: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,9 +276,9 @@ export interface ForestryStand extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TotalTrees'
+       *   display name: 'StandName'
        */
-      totalTrees: $PropertyDef<'integer', 'nullable', 'single'>;
+      standName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

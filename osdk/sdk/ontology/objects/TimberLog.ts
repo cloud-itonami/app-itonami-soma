@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ForestryStand } from './ForestryStand.js';
-import type { DatomRecord } from './DatomRecord.js';
+import type { FellingPlan } from './FellingPlan.js';
+import type { ExtractionRoute } from './ExtractionRoute.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,27 +18,41 @@ import type {
 
 export namespace TimberLog {
   export type PropertyKeys =
+    | 'buckTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datomId'
+    | 'diameterCm'
     | 'egressPermitted'
     | 'executionMode'
-    | 'extractionComplete'
+    | 'extractionReady'
     | 'governanceStatus'
+    | 'lengthMeters'
     | 'logId'
-    | 'logLengthMeters'
-    | 'logVolumeCubicMeters'
-    | 'ruttingIncident'
-    | 'sourceTreeId'
-    | 'standId'
+    | 'ontologyVerificationState'
+    | 'planId'
+    | 'repositoryAnchorId'
+    | 'species'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceDatom: $SingleLinkAccessor<DatomRecord>;
-    readonly sourceStand: $SingleLinkAccessor<ForestryStand>;
+    readonly assignedRoutes: ExtractionRoute.ObjectSet;
+    readonly sourceFellingPlan: $SingleLinkAccessor<FellingPlan>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BuckTimestamp'
+     */
+    readonly buckTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,9 +62,9 @@ export namespace TimberLog {
     /**
      *   property status: active
      *
-     *   display name: 'DatomId'
+     *   display name: 'DiameterCm'
      */
-    readonly datomId: $PropType['string'] | undefined;
+    readonly diameterCm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +80,9 @@ export namespace TimberLog {
     /**
      *   property status: active
      *
-     *   display name: 'ExtractionComplete'
+     *   display name: 'ExtractionReady'
      */
-    readonly extractionComplete: $PropType['boolean'] | undefined;
+    readonly extractionReady: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +92,39 @@ export namespace TimberLog {
     /**
      *   property status: active
      *
+     *   display name: 'LengthMeters'
+     */
+    readonly lengthMeters: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LogId'
      */
     readonly logId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LogLengthMeters'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly logLengthMeters: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LogVolumeCubicMeters'
+     *   display name: 'PlanId'
      */
-    readonly logVolumeCubicMeters: $PropType['double'] | undefined;
+    readonly planId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuttingIncident'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruttingIncident: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceTreeId'
+     *   display name: 'Species'
      */
-    readonly sourceTreeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StandId'
-     */
-    readonly standId: $PropType['string'] | undefined;
+    readonly species: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,7 +167,7 @@ export interface TimberLog extends $ObjectTypeDefinition {
     strictProps: TimberLog.StrictProps;
     requiredProps: 'logId';
     apiName: 'TimberLog';
-    description: 'A bucked log extracted from a felled tree, tracked through extraction and loadout.';
+    description: 'A bucked timber log with species, dimensions, and extraction readiness.';
     displayName: 'Timber Log';
     icon: {
       type: 'blueprint';
@@ -162,19 +176,31 @@ export interface TimberLog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceDatom: $ObjectMetadata.Link<DatomRecord, false>;
-      sourceStand: $ObjectMetadata.Link<ForestryStand, false>;
+      assignedRoutes: $ObjectMetadata.Link<ExtractionRoute, true>;
+      sourceFellingPlan: $ObjectMetadata.Link<FellingPlan, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'logId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BuckTimestamp'
+       */
+      buckTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +210,9 @@ export interface TimberLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DatomId'
+       *   display name: 'DiameterCm'
        */
-      datomId: $PropertyDef<'string', 'nullable', 'single'>;
+      diameterCm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +228,9 @@ export interface TimberLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExtractionComplete'
+       *   display name: 'ExtractionReady'
        */
-      extractionComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      extractionReady: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +240,39 @@ export interface TimberLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LengthMeters'
+       */
+      lengthMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LogId'
        */
       logId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogLengthMeters'
+       *   display name: 'OntologyVerificationState'
        */
-      logLengthMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogVolumeCubicMeters'
+       *   display name: 'PlanId'
        */
-      logVolumeCubicMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      planId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuttingIncident'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruttingIncident: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceTreeId'
+       *   display name: 'Species'
        */
-      sourceTreeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StandId'
-       */
-      standId: $PropertyDef<'string', 'nullable', 'single'>;
+      species: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

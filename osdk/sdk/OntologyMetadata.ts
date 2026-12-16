@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/soma-forestry-logging-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/soma-forestry-ontology-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-soma-v1';
 /**
